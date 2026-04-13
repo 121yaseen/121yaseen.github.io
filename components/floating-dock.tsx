@@ -2,12 +2,12 @@
 
 import { motion } from "framer-motion";
 import {
-  BriefcaseBusiness,
-  Laugh,
-  Layers,
+  BrainCircuit,
+  FolderKanban,
+  Mail,
   MoreHorizontal,
-  PartyPopper,
-  UserRoundSearch,
+  Sparkles,
+  UserRound,
   type LucideIcon,
 } from "lucide-react";
 
@@ -21,11 +21,11 @@ type DockTab = {
 };
 
 const tabs: DockTab[] = [
-  { id: "me", label: "Me", icon: Laugh },
-  { id: "projects", label: "Projects", icon: BriefcaseBusiness },
-  { id: "skills", label: "Skills", icon: Layers },
-  { id: "fun", label: "Fun", icon: PartyPopper },
-  { id: "contact", label: "Contact", icon: UserRoundSearch },
+  { id: "me", label: "About", icon: UserRound },
+  { id: "projects", label: "Projects", icon: FolderKanban },
+  { id: "skills", label: "Skills", icon: BrainCircuit },
+  { id: "fun", label: "Impact", icon: Sparkles },
+  { id: "contact", label: "Contact", icon: Mail },
 ];
 
 const iconColors: Record<string, string> = {
@@ -54,7 +54,7 @@ export function FloatingDock({
   const navClassName =
     variant === "contact"
       ? `mt-3 flex w-full max-w-[44rem] flex-wrap items-center justify-center gap-2 ${className}`.trim()
-      : `mt-4 grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3 md:grid-cols-5 ${className}`.trim();
+      : `mt-4 grid w-full max-w-4xl grid-cols-1 gap-3 sm:grid-cols-3 md:grid-cols-5 ${className}`.trim();
 
   return (
     <motion.nav

@@ -13,8 +13,13 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
-  title: "yaaaseeen | AI Engineer",
-  description: "Interactive one-page portfolio for an AI Engineer.",
+  title: "Muhammed Yaseen | AI/ML Engineer",
+  description:
+    "Portfolio of Muhammed Yaseen - AI/ML engineer building agentic AI systems, GraphRAG pipelines, and real-time voice products.",
+  icons: {
+    icon: "/muhammed-yaseen-logo.svg",
+    shortcut: "/muhammed-yaseen-logo.svg",
+  },
 };
 
 export default function RootLayout({

@@ -20,7 +20,7 @@ export function ChatInput({ variant = "hero", className = "" }: ChatInputProps) 
   };
 
   const isContact = variant === "contact";
-  const placeholder = isContact ? "Ask me anything" : "Ask me anything…";
+  const placeholder = isContact ? "Drop a note..." : "Ask about GraphRAG, voice AI, or production ML...";
   const disableSubmit = !isContact && question.trim().length === 0;
 
   const outerClassName = isContact
