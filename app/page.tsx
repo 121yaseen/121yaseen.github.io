@@ -10,7 +10,7 @@ import { FluidBackground } from "@/components/fluid-background";
 import { PortfolioPanels } from "@/components/portfolio-panels";
 
 export default function Home() {
-  const [activeTab, setActiveTab] = useState<DockTabId>("me");
+  const [activeTab, setActiveTab] = useState<DockTabId | null>(null);
   const hasMountedRef = useRef(false);
   const detailsRef = useRef<HTMLDivElement>(null);
 
@@ -79,14 +79,20 @@ export default function Home() {
           <ChatInput variant="hero" />
           <FloatingDock
             activeTab={activeTab}
-            onTabChange={(tab) => startTransition(() => setActiveTab(tab))}
+            onTabChange={(tab) =>
+              startTransition(() =>
+                setActiveTab((prev) => (prev === tab ? null : tab))
+              )
+            }
             variant="hero"
           />
         </motion.div>
 
-        <div ref={detailsRef} className="z-10 mt-8 flex w-full justify-center">
-          <PortfolioPanels activeTab={activeTab} />
-        </div>
+        {activeTab && (
+          <div ref={detailsRef} className="z-10 mt-8 flex w-full justify-center">
+            <PortfolioPanels activeTab={activeTab} />
+          </div>
+        )}
       </motion.div>
     </main>
   );

@@ -37,7 +37,7 @@ const iconColors: Record<string, string> = {
 };
 
 type FloatingDockProps = {
-  activeTab: DockTabId;
+  activeTab: DockTabId | null;
   onTabChange: (tab: DockTabId) => void;
   variant?: DockVariant;
   showMoreButton?: boolean;
