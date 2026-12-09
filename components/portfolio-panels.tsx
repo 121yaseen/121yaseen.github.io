@@ -37,6 +37,7 @@ type ProjectItem = {
   title: string;
   stack: string;
   detail: string;
+  href?: string;
 };
 
 type SkillGroup = {
@@ -129,6 +130,13 @@ const EXPERIENCE: ExperienceItem[] = [
 ];
 
 const PROJECTS: ProjectItem[] = [
+  {
+    title: "HR Document Chat Bot",
+    stack: "Next.js, TypeScript, Gemini, PostgreSQL",
+    detail:
+      "Document question-answering project with PDF text extraction, chunk embeddings, and vector similarity retrieval over uploaded HR files.",
+    href: "https://github.com/121yaseen/hr-doc-chat-bot",
+  },
   {
     title: "Multi-Agent RAG with Knowledge Graph Grounding",
     stack: "Python, LangChain, LangGraph, Neo4j, Vector DB",
@@ -337,6 +345,17 @@ function ProjectsPanel() {
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-violet-600">{item.stack}</p>
           <h3 className="mt-4 text-xl font-semibold text-slate-950">{item.title}</h3>
           <p className="mt-3 text-sm leading-6 text-slate-600">{item.detail}</p>
+          {item.href && (
+            <a
+              href={item.href}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-sky-700 hover:text-sky-900 focus-visible:rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
+            >
+              View public code
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          )}
         </article>
       ))}
     </div>
