@@ -134,7 +134,7 @@ const PROJECTS: ProjectItem[] = [
     title: "HR Document Chat Bot",
     stack: "Next.js, TypeScript, Gemini, PostgreSQL",
     detail:
-      "Document question-answering project with PDF text extraction, chunk embeddings, and vector similarity retrieval over uploaded HR files.",
+      "Document question-answering project with PDF text extraction, document embeddings, and vector similarity retrieval over uploaded HR files.",
     href: "https://github.com/121yaseen/hr-doc-chat-bot",
   },
   {
